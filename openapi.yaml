@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: Vacancy App API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/price:
+    get:
+      summary: Fetch price from tile.expert
+      parameters:
+        - name: factory
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: collection
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: article
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Price info
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  price:
+                    type: number
+                  factory:
+                    type: string
+                  collection:
+                    type: string
+                  article:
+                    type: string
+  /api/orders/stats:
+    get:
+      summary: Orders grouped stats
+      parameters:
+        - name: group
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [day, month, year]
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Stats response
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/orders/{id}:
+    get:
+      summary: Get one order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order data
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/orders/search:
+    get:
+      summary: Search orders via Manticore
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
