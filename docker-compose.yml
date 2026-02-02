@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: vacancy
+      DB_USER: vacancy
+      DB_PASS: vacancy
+      MANTICORE_HOST: manticore
+      MANTICORE_PORT: 9306
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+      - manticore
+
+  db:
+    image: mysql:8.0
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      MYSQL_DATABASE: vacancy
+      MYSQL_USER: vacancy
+      MYSQL_PASSWORD: vacancy
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d
+
+  manticore:
+    image: manticoresearch/manticore
+    ports:
+      - "${MANTICORE_PORT:-9306}:9306"
+    volumes:
+      - manticore-data:/var/lib/manticore
+
+volumes:
+  db-data:
+  manticore-data:

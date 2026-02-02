@@ -1,0 +1,6 @@
+.env
+/vendor
+/db-data
+/manticore-data
+.idea
+.vscode
